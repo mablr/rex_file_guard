@@ -1,4 +1,4 @@
-# Rex File Guard 🔐
+# 🐕 Rex File Guard
 
 Interactive file access control demonstrating why Rex beats eBPF for complex kernel logic.
 
@@ -56,25 +56,6 @@ meson setup build
 meson compile -C build
 ```
 
-## Rex vs eBPF
-
-**eBPF hash function:**
-```c
-for (unsigned int off = 0; off < 256 && ptr + off < end; off++) {
-    // Bounded loops for verifier, manual checks, tedious...
-}
-```
-
-**Rex hash function:**
-```rust
-for i in 0..256 {
-    if filename[i] == 0 { break; }
-    hash = ((hash << 5).wrapping_add(hash)).wrapping_add(filename[i] as u64);
-}
-```
-
-Same logic. Rex is cleaner because no verifier constraints.
-
 ## Features
 
 - Syscall interception (`__x64_sys_openat`)
@@ -104,11 +85,4 @@ Kernel (Rust)          Shared Maps         Userspace Daemon
 - First access: ~100μs (user prompted)
 - Cached access: ~10μs (cache lookup)
 - Pattern match: ~50μs (no prompt)
-
-## Usage
-
-1. Build: `meson setup build && meson compile -C build`
-2. Try: `./rex_file_guard_daemon`
-3. Read: `src/main.rs` and `userspace/src/main.rs`
-4. Extend: Add more syscalls, real libbpf integration, audit logging
 
