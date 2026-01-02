@@ -1,0 +1,17 @@
+[package]
+name = "rex_file_guard_daemon"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libbpf-rs = "0.20"
+libbpf-cargo = "0.20"
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+anyhow = "1"
+nix = { version = "0.27", features = ["process"] }
+ctrlc = "3"
+libc = "0.2"
+
+[build-dependencies]
+libbpf-cargo = "0.20"
