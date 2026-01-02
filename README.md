@@ -1,6 +1,6 @@
 # 🐕 Rex File Guard
 
-Interactive file access control demonstrating why Rex beats eBPF for complex kernel logic.
+Interactive file access control demonstrating why Rex beats eBPF for complex kernel logic. See the [Rex project](https://github.com/rex-rs/rex) for more information.
 
 **What**: Intercepts `openat()`, caches user decisions, matches patterns, prompts interactively.
 
